@@ -1,0 +1,21 @@
+# Building the JEDI software stack for NCI
+
+To build and install JEDI software stack on Gadi I followed the README.md that is on https://github.com/JCSDA/jedi-stack closely.
+
+## Step 1: Set up Basic Environment
+
+1. Most of the software packages mentioned in README.md are already available on Gadi. They are available through modulefiles.
+   * I updated my `.bash_profile` to load those which are available natively
+2. Since I do not have root privilege I am installing modulefiles on `$HOME/opt/modules`
+   * I put `export OPT=$HOME/opt/modules` in my .bash_profile
+
+**ToDo:**
+* Should I use hdf5/1.10.5 or should I use hdf5/1.10.5p?
+
+## Step 2: Configure Build
+
+1. Initially using GNU compiler and Intel MPI: for this I created a new configuration file, `buildscripts/config/config_nci_gnu8.2.1-openmpi4.0.2.sh`. But because of the GCC modulefile name on Gadi (gcc/system) `setup_modules.sh` is failing
+
+2. Decided to use Intel compiler but again because of the way NCI names Intel compiler modulefile - intel-compiler/xxxx.y.zzz - `setup_modules.sh` fails
+
+**ToDo.** While I'm at JEDI Academy tidy up the config files and scripts to allow the build on Gadi
