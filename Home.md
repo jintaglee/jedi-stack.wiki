@@ -32,4 +32,5 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 
 I tried to build eckit as a test. During the build there was a warning message, `The following OPTIONAL packages have not been found` in relation to BLAS, LAPACK, MKL, etc.
 
-** When NCI replies about LAPACK modulefile eckit should be re-built and re-installed **
+**ToDo:**
+* When NCI replies about LAPACK modulefile eckit should be re-built and re-installed
