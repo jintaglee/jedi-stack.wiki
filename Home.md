@@ -19,3 +19,17 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 2. Decided to use Intel compiler but again because of the way NCI names Intel compiler modulefile - intel-compiler/xxxx.y.zzz - `setup_modules.sh` fails
 
 **ToDo.** While I'm at JEDI Academy tidy up the config files and scripts to allow the build on Gadi
+
+## Step 3: Set Up Compiler, MPI, and Module System
+
+...
+
+## Step 4: Build JEDI Stack
+
+...
+
+## Building eckit
+
+I tried to build eckit as a test. During the build there was a warning message, `The following OPTIONAL packages have not been found` in relation to BLAS, LAPACK, MKL, etc.
+
+**When NCI replies about LAPACK modulefile eckit should be re-built and re-installed
