@@ -7,9 +7,7 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 1. Most of the software packages mentioned in README.md are already available on Gadi,
    * Some are available from /bin (e.g. wget, curl); others are available through modulefiles
    * I updated my `.bash_profile` to load those which are available natively
-
-**ToDo:**
-* 2 pieces of software are missing Graphviz and Doxygen from Gadi - request sent to NCI
+   * **ToDo** 2 pieces of software are missing Graphviz and Doxygen from Gadi - request sent to NCI
 
 2. Since I do not have root privilege I am installing modulefiles on `$HOME/opt/modules`
    * I put `export OPT=$HOME/opt/modules` in my .bash_profile
