@@ -8,6 +8,7 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
    * Some are available from /bin (e.g. wget, curl); others are available through modulefiles
    * I updated my `.bash_profile` to load those which are available natively
    * Note `setup_environment.sh` is only for a Linux machine with a bare minimum software stack and where you have the root privilege; so for Gadi this script was not used
+   * **ToDo** Do I use Python3?
    * **ToDo** the NCI page of installed software shows ScaLAPACK is available but its modulefile doesn't show up - request sent to NCI
    * **ToDo** git-flow doesn't seem to be installed on Gadi; is this needed?
    * **ToDo** 2 pieces of software, Graphviz and Doxygen are missing from Gadi - request sent to NCI
