@@ -8,6 +8,7 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
    * Some are available from /bin (e.g. wget, curl); others are available through modulefiles
    * I updated my `.bash_profile` to load those which are available natively
    * **ToDo** 2 pieces of software are missing Graphviz and Doxygen from Gadi - request sent to NCI
+   * **ToDo** only gdb (GNU debugger) is available on Gadi; others - kdbg and valgrind - are not; Yash advises we don't need them but there might be problems later (?)
 
 2. Since I do not have root privilege I am installing modulefiles on `$HOME/opt/modules`
    * I put `export OPT=$HOME/opt/modules` in my .bash_profile
