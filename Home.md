@@ -8,17 +8,15 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
    * Some are available from /bin (e.g. wget, curl); others are available through modulefiles
    * I updated my `.bash_profile` to load those which are available natively
    * Note `setup_environment.sh` is only for a Linux machine with a bare minimum software stack and where you have the root privilege; so for Gadi this script was not used
-   * **ToDo** I used Python3 - may need to ask JEDI team if this is OK
-   * **ToDo** the NCI page of installed software shows ScaLAPACK is available but its modulefile doesn't show up - request sent to NCI
-   * **ToDo** git-flow doesn't seem to be installed on Gadi; is this needed?
-   * **ToDo** 2 pieces of software, Graphviz and Doxygen are missing from Gadi - request sent to NCI
-   * **ToDo** only gdb (GNU debugger) is available on Gadi; others - kdbg and valgrind - are not; Yash advises we don't need them but there might be problems later (?)
+   * I used Python3 as recommended by Mark Miesch
+   * the modulefile for MKL sets up environments for ScaLAPACK, LAPACK and BLAS
+   * git-flow is not needed to build jedi-stack
+   * Doxygen is available from /bin; I asked Wenming to install Graphviz under ~access
+   * only gdb (GNU debugger) is available on Gadi; others - kdbg and valgrind - are not; Yash advises we don't need them but there might be problems later (?)
+   * I'm using parallel versions of HDF5 and NETCDF: `hdf5/1.10.5p` and `netcdf/4.7.1p`
 
-2. Since I do not have root privilege I am installing modulefiles on `$HOME/opt/modules`
-   * I put `export OPT=$HOME/opt/modules` in my .bash_profile
-
-**ToDo:**
-* Should I use hdf5/1.10.5 or should I use hdf5/1.10.5p?
+2. Since I do not have root privilege I am installing modulefiles on `/g/data/dp9/jtl548/opt/modules`
+   * I put `export OPT=/g/data/dp9/jtl548/opt/modules` in my .bash_profile
 
 ## Step 2: Configure Build
 
