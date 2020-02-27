@@ -38,7 +38,7 @@ case ${MPI_BUILD} in
         module load $MPI
         ;;
 ```
-where COMPILER=gcc the expected modulefile is jedi-gcc. But where is this created?
+where COMPILER=gcc the expected modulefile is jedi-gcc. But where is this created? It looks like there is `$OPT/modules/modulefiles/core/jedi-gcc/system.lua`
 
 ## Step 4: Build JEDI Stack
 
