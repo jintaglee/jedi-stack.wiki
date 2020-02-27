@@ -28,7 +28,17 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 
 ## Step 3: Set Up Compiler, MPI, and Module System
 
-...
+In `setup_modules.sh` for `MPI_BUILD="native-module"`,
+
+```
+case ${MPI_BUILD} in
+    "native-module")
+        echo -e "==========================\n USING NATIVE MPI MODULE"
+        module load jedi-$COMPILER
+        module load $MPI
+        ;;
+```
+where COMPILER=gcc the expected modulefile is jedi-gcc. But where is this created?
 
 ## Step 4: Build JEDI Stack
 
