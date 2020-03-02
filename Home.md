@@ -42,7 +42,18 @@ where COMPILER=gcc the expected modulefile is jedi-gcc. But where is this create
 
 ## Step 4: Build JEDI Stack
 
-...
+Based on the advice of Mark I decided to use `feature/discover` branch. The module management system used on discover is tcl (not Lmod) so this is compatible with our modules.
+
+After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts. But some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (in case I hit a problem later),
+
+| Software | Version used in jedi-stack | Version available on Gadi |
+| --- | --- | --- |
+| boost header | 1.68.0 | 1.71.0 |
+| eigen | 3.3.5 | 3.3.7|
+| | | |
+| | | |
+| | | |
+| | | |
 
 ## Building eckit
 
