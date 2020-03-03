@@ -44,13 +44,15 @@ where COMPILER=gcc the expected modulefile is jedi-gcc. But where is this create
 
 Based on the advice of Mark I decided to use `feature/discover` branch. The module management system used on discover is tcl (not Lmod) so this is compatible with our modules.
 
-After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts. But some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (in case I hit a problem later),
+After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts. But some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
 | Software | Version used in jedi-stack | Version available on Gadi |
 | --- | --- | --- |
+| LAPACK | 3.7.0 | uses Intel MKL and 2020.0.166 not sure what version of LAPACK |
 | boost header | 1.68.0 | 1.71.0 |
 | eigen | 3.3.5 | 3.3.7|
-| | | |
+| netcdf | 4.7.0 | 4.7.1 |
+| nccmp | 1.8.2.1 | 1.8.5.0 |
 | | | |
 | | | |
 | | | |
@@ -61,3 +63,4 @@ I tried to build eckit as a test. During the build there was a warning message, 
 
 **ToDo:**
 * When NCI replies about LAPACK modulefile eckit should be re-built and re-installed
+* Add `export      STACK_BUILD_ATLAS=N` to NCI config file(s) - refer to `config_container-intel-impi-dev.sh` as an example
