@@ -48,6 +48,7 @@ After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts. 
 
 | Software | Version used in jedi-stack | Version available on Gadi |
 | --- | --- | --- |
+| cmake | 3.13.0 | 3.16.2 |
 | LAPACK | 3.7.0 | uses Intel MKL and 2020.0.166 not sure what version of LAPACK |
 | boost header and full library | 1.68.0 | 1.71.0 |
 | eigen | 3.3.5 | 3.3.7|
