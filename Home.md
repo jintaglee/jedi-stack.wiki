@@ -67,3 +67,5 @@ I tried to build eckit as a test. During the build there was a warning message, 
 * Add `export      STACK_BUILD_ATLAS=N` to NCI config file(s) - refer to `config_container-intel-impi-dev.sh` as an example
 * `modulefiles_tcl/compiler/gcc/system/bufrlib/bufrlib.lua` is an Lmod version for bufrlib; tcl version should be created in `master`
 * Need to change some lines of `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/eckit/jcsda-1.4.0.jcsda3`
+* Need to change `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/fckit/jcsda-develop` basing on `fckit.lua` and `jcsda-1.4.0.jcsda3`
+* Need to change `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odb-api/0.18.1.r2` basing on `odb-api.lua` and `jcsda-develop`
