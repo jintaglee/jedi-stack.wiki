@@ -49,13 +49,13 @@ After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts. 
 | Software | Version used in jedi-stack | Version available on Gadi |
 | --- | --- | --- |
 | LAPACK | 3.7.0 | uses Intel MKL and 2020.0.166 not sure what version of LAPACK |
-| boost header | 1.68.0 | 1.71.0 |
+| boost header and full library | 1.68.0 | 1.71.0 |
 | eigen | 3.3.5 | 3.3.7|
 | netcdf | 4.7.0 | 4.7.1 |
 | nccmp | 1.8.2.1 | 1.8.5.0 |
-| | | |
-| | | |
-| | | |
+| jasper | 1.900.1 | 2.0.16 |
+| xerces | 3.1.4 | 3.2.2 |
+| nco | 4.7.9 | 4.9.2 |
 
 ## Building eckit
 
