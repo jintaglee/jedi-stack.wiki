@@ -65,3 +65,4 @@ I tried to build eckit as a test. During the build there was a warning message, 
 **ToDo:**
 * When NCI replies about LAPACK modulefile eckit should be re-built and re-installed
 * Add `export      STACK_BUILD_ATLAS=N` to NCI config file(s) - refer to `config_container-intel-impi-dev.sh` as an example
+* `modulefiles_tcl/compiler/gcc/system/bufrlib/bufrlib.lua` is an Lmod version for bufrlib; tcl version should be created in `master`
