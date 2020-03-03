@@ -66,3 +66,4 @@ I tried to build eckit as a test. During the build there was a warning message, 
 * When NCI replies about LAPACK modulefile eckit should be re-built and re-installed
 * Add `export      STACK_BUILD_ATLAS=N` to NCI config file(s) - refer to `config_container-intel-impi-dev.sh` as an example
 * `modulefiles_tcl/compiler/gcc/system/bufrlib/bufrlib.lua` is an Lmod version for bufrlib; tcl version should be created in `master`
+* Need to change some lines of `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/eckit/jcsda-1.4.0.jcsda3`
