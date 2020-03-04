@@ -71,3 +71,4 @@ I tried to build eckit as a test. During the build there was a warning message, 
 * Need to change some lines of `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/eckit/jcsda-1.4.0.jcsda3`
 * Need to change `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/fckit/jcsda-develop` basing on `fckit.lua` and `jcsda-1.4.0.jcsda3`
 * Need to change `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odb-api/0.18.1.r2` basing on `odb-api.lua` and `jcsda-develop`
+* In various tcl modulefiles there is a line, `set base /g/data/dp9/jtl548/opt/modules/$comp/$mpi/$name/$ver`; use $OPT to make it easier to handle the building script over to Wenming
