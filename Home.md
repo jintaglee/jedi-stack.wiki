@@ -54,6 +54,7 @@ module use $OPT/modulefiles/core
 module use $OPT/modulefiles/compiler/gcc/system ????
 #???? perhpas others ????
 ```
+Note. Required paths are added to MODULEPATH in modulelfiles which are created during the build (jedi-*????)
 
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
