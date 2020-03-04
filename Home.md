@@ -44,7 +44,17 @@ where COMPILER=gcc the expected modulefile is jedi-gcc. But where is this create
 
 Based on the advice of Mark I decided to use `feature/discover` branch. The module management system used on discover is tcl (not Lmod) so this is compatible with our modules.
 
-After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts. But some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
+After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts.
+
+As the individual `libs/build_*` scripts need to use modulefiles that have already been built the location of the modulefiles are specified using,
+
+{{{
+module use $OPT/modulefiles
+module use $OPT/modulefiles/compiler/gcc/system
+#???? perhpas others ????
+}}}
+
+Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
 | Software | Version used in jedi-stack | Version available on Gadi | |
 | --- | --- | --- | --- |
@@ -59,10 +69,6 @@ After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts. 
 | jasper | 1.900.1 | 2.0.16 | |
 | xerces | 3.1.4 | 3.2.2 | |
 | nco | 4.7.9 | 4.9.2 | |
-
-## Building eckit
-
-I tried to build eckit as a test. During the build there was a warning message, `The following OPTIONAL packages have not been found` in relation to BLAS, LAPACK, MKL, etc.
 
 **ToDo:**
 * When NCI replies about LAPACK modulefile eckit should be re-built and re-installed
