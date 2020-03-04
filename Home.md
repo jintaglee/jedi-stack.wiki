@@ -48,11 +48,12 @@ After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts.
 
 As the individual `libs/build_*` scripts need to use modulefiles that have already been built the location of the modulefiles are specified using,
 
-{{{
-module use $OPT/modulefiles
-module use $OPT/modulefiles/compiler/gcc/system
+```
+module use $OPT/modulefiles ????
+module use $OPT/modulefiles/core
+module use $OPT/modulefiles/compiler/gcc/system ????
 #???? perhpas others ????
-}}}
+```
 
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
