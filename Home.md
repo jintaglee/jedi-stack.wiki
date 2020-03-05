@@ -72,8 +72,10 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 | xerces | 3.1.4 | 3.2.2 | |
 | nco | 4.7.9 | 4.9.2 | |
 
-**ToDo:**
-* When NCI replies about LAPACK modulefile eckit should be re-built and re-installed
+## Remaining Issues
+
+### Changes needing to be made
+
 * Add `export      STACK_BUILD_ATLAS=N` to NCI config file(s) - refer to `config_container-intel-impi-dev.sh` as an example
 * `modulefiles_tcl/compiler/gcc/system/bufrlib/bufrlib.lua` is an Lmod version for bufrlib; tcl version should be created in `master`
 * Need to change some lines of `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/eckit/jcsda-1.4.0.jcsda3`
@@ -82,4 +84,8 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 * In various tcl modulefiles there is a line, `set base /g/data/dp9/jtl548/opt/modules/$comp/$mpi/$name/$ver`; use $OPT to make it easier to handle the building script over to Wenming
 * In some limited places of the libs/build_* scripts I had to make small changes. Would it be better to introduce another environment variable to take care of site-specific processing: e.g. `SITE=nci`
 * Tell Mark that odc is not a public repository and so jedi-stack won't build
+
+### Scripts and configurations needing to be rolled back
+
 * In `config/config_nci_gnu8.2.1-openmpi4.0.2.sh` `OVERWRITE` is set to `N` to enable faster build. This should be changed back to `Y`
+* In `libs/build_odc.sh` I commented out `git clone ...` as I do not have permission to the odc repository. Once the problem is resolved the line should be uncommented
