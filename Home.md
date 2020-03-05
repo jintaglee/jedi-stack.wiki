@@ -82,3 +82,4 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 * In various tcl modulefiles there is a line, `set base /g/data/dp9/jtl548/opt/modules/$comp/$mpi/$name/$ver`; use $OPT to make it easier to handle the building script over to Wenming
 * In some limited places of the libs/build_* scripts I had to make small changes. Would it be better to introduce another environment variable to take care of site-specific processing: e.g. `SITE=nci`
 * Tell Mark that odc is not a public repository and so jedi-stack won't build
+* In `config/config_nci_gnu8.2.1-openmpi4.0.2.sh` `OVERWRITE` is set to `N` to enable faster build. This should be changed back to `Y`
