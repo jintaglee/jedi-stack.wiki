@@ -54,6 +54,7 @@ module load cmake/3.16.2           # this is to enable the use of later version 
 module load bom_envs/python_3.7.5  # "libs/build_fckit.sh" uses Python during the build 
 module load python3-as-python      # this is needed as some scripts have "#!env python"
 module load git/2.24.1             # this newer modulefile allows the use of git-lfs
+module load openmpi/4.0.2          # when building nceplibs - e.g. mpif90
 ```
 **Note.** Required paths are added to MODULEPATH in modulelfiles which are created during the build (jedi-*????)
 
@@ -85,6 +86,7 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 * In various tcl modulefiles there is a line, `set base /g/data/dp9/jtl548/opt/modules/$comp/$mpi/$name/$ver`; use $OPT to make it easier to handle the building script over to Wenming
 * In some limited places of the libs/build_* scripts I had to make small changes. Would it be better to introduce another environment variable to take care of site-specific processing: e.g. `SITE=nci`
 * Tell Mark that odc is not a public repository and so jedi-stack won't build
+* a modulefile which had more elaborate syntax - see .lua
 
 ### Scripts and configurations needing to be rolled back
 
