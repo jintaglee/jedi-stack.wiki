@@ -49,12 +49,12 @@ After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts.
 As the individual `libs/build_*` scripts need to use modulefiles that have already been built the location of the modulefiles are specified using,
 
 ```
-module use $OPT/modulefiles ????
 module use $OPT/modulefiles/core
-module use $OPT/modulefiles/compiler/gcc/system ????
-#???? perhpas others ????
+module load cmake/3.16.2           # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a module load cmake/<version> so the module load has to be done outside of the script
+module load bom_envs/python_3.7.5  # "libs/build_fckit.sh" uses Python during the build 
+module load python3-as-python      # this is needed as some scripts have "#!env python"
 ```
-Note. Required paths are added to MODULEPATH in modulelfiles which are created during the build (jedi-*????)
+**Note.** Required paths are added to MODULEPATH in modulelfiles which are created during the build (jedi-*????)
 
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
