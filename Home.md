@@ -87,6 +87,7 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 * In some limited places of the libs/build_* scripts I had to make small changes. Would it be better to introduce another environment variable to take care of site-specific processing: e.g. `SITE=nci`
 * Tell Mark that odc is not a public repository and so jedi-stack won't build
 * a modulefile which had more elaborate syntax - see .lua
+* `/g/data/dp9/jtl548/opt/modules/gcc-system/openmpi-4.0.2/odyssey/jcsda-develop/lib/python3.7/site-packages` vs `/g/data/dp9/jtl548/opt/modules/gcc-system/openmpi-4.0.2/odb-api/0.18.1.r2/lib/python2.7/site-packages`: why is one built using Python3.7 and another Python2.7?
 
 ### Scripts and configurations needing to be rolled back
 
