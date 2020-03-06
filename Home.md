@@ -75,12 +75,14 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 Before running `build_stack.sh` some modulefiles are loaded to provide tools needed during the build,
 
 ```
-module load gcc/system
-module load openmpi/4.0.2          # when building nceplibs - e.g. mpif90
-module load cmake/3.16.2           # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a `module load cmake/<version>` so the module load has to be done outside of the script
-module load bom_envs/python_3.7.5  # "libs/build_fckit.sh" uses Python during the build 
-module load python3-as-python      # this is needed as some scripts have "#!env python"
-module load git/2.24.1             # this newer modulefile allows the use of git-lfs
+module load gcc/system         # GNU compiler
+module load openmpi/4.0.2      # when building nceplibs - e.g. mpif90
+module load cmake/3.16.2       # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a `module load cmake/<version>` so the module load has to be done outside of the script
+module load git/2.24.1         # this newer modulefile allows the use of git-lfs
+module load python3/3.7.4      # use this version of Python3 unless packages use other Python versions
+module load python3-as-python  # this is needed as fckit's Python scripts which run during build have "#!/usr/bin/env python"
+
+????module load bom_envs/python_3.7.5  # "libs/build_fckit.sh" uses Python during the build
 ```
 
 Following is a command issued for NCI using Gnu compilers with Open MPI,
@@ -107,4 +109,5 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 
 ### Scripts and configurations needing to be rolled back
 
+* In `build_stack.sh` remove `exit 0` when testing is completed
 * In `config/config_nci_gnu8.2.1-openmpi4.0.2.sh` `OVERWRITE` is set to `N` to enable faster build. This should be changed back to `Y`
