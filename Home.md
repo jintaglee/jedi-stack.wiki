@@ -51,7 +51,7 @@ The path to the top-level modulefile needs to be supplied using,
 module use $OPT/modulefiles/core
 ```
 
-Modulefiles created during the build are loaded by the individual `libs/build_*` scripts and the modulefiles contain lines adding appropriate paths to MODULEPATH.
+Modulefiles created during the build are loaded by the individual `libs/build_*` scripts and the modulefiles contain lines adding appropriate paths to MODULEPATH (jedi-*????).
 
 Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided not to build ODC, Odyssey and Armadillo.
 
@@ -71,7 +71,7 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 | xerces | 3.1.4 | 3.2.2 | |
 | nco | 4.7.9 | 4.9.2 | |
 
-Before running `build_stack.sh` some software packages are needed during the build,
+Before running `build_stack.sh` some modulefiles are loaded to provide tools needed during the build,
 
 ```
 module load cmake/3.16.2           # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a module load cmake/<version> so the module load has to be done outside of the script
@@ -80,7 +80,13 @@ module load python3-as-python      # this is needed as some scripts have "#!env 
 module load git/2.24.1             # this newer modulefile allows the use of git-lfs
 module load openmpi/4.0.2          # when building nceplibs - e.g. mpif90
 ```
-**Note.** Required paths are added to MODULEPATH in modulelfiles which are created during the build (jedi-*????)
+
+Following is a command issued for NCI using Gnu compilers with Open MPI,
+
+```
+cd buildscripts
+build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
+```
 
 ## Remaining Issues
 
