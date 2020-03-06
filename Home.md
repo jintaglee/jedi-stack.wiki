@@ -53,7 +53,8 @@ module use $OPT/modulefiles/core
 
 Modulefiles created during the build are loaded by the individual `libs/build_*` scripts and the modulefiles contain lines adding appropriate paths to MODULEPATH (jedi-*????).
 
-Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided not to build ODC, Odyssey and Armadillo.
+Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided not to build ODC, Odyssey and Armadillo,
+   * if and when I decide to build ODC and Odyssey there is a partially completed modulefile for Odyssey (modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odyssey/jcsda-develop). See email from Mark Miesch
 
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
