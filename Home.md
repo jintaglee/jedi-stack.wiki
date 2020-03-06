@@ -54,7 +54,7 @@ module use $OPT/modulefiles/core
 Modulefiles created during the build are loaded by the individual `libs/build_*` scripts and the modulefiles contain lines adding appropriate paths to MODULEPATH (jedi-*????).
 
 Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided not to build ODC, Odyssey and Armadillo,
-   * if and when I decide to build ODC and Odyssey there is a partially completed modulefile for Odyssey (modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odyssey/jcsda-develop). See email from Mark Miesch
+   * if and when I decide to build ODC (JCSDA ODC reporitory is private which means I don't have access to it using my GitHub account) and Odyssey there is a partially completed modulefile for Odyssey (modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odyssey/jcsda-develop). See email from Mark Miesch
 
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
@@ -75,11 +75,12 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 Before running `build_stack.sh` some modulefiles are loaded to provide tools needed during the build,
 
 ```
-module load cmake/3.16.2           # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a module load cmake/<version> so the module load has to be done outside of the script
+module load gcc/system
+module load openmpi/4.0.2          # when building nceplibs - e.g. mpif90
+module load cmake/3.16.2           # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a `module load cmake/<version>` so the module load has to be done outside of the script
 module load bom_envs/python_3.7.5  # "libs/build_fckit.sh" uses Python during the build 
 module load python3-as-python      # this is needed as some scripts have "#!env python"
 module load git/2.24.1             # this newer modulefile allows the use of git-lfs
-module load openmpi/4.0.2          # when building nceplibs - e.g. mpif90
 ```
 
 Following is a command issued for NCI using Gnu compilers with Open MPI,
