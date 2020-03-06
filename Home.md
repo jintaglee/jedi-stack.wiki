@@ -110,3 +110,7 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 ### Scripts and configurations needing to be rolled back
 
 * In `config/config_nci_gnu8.2.1-openmpi4.0.2.sh` `OVERWRITE` is set to `N` to enable faster build. This should be changed back to `Y`
+
+### Questions
+
+* During the pyjedi build Python2 packages were installed in the right location: `$HOME/.local/lib/python2.7/site-packages`. However during the Python3 build some packages seem to have ended up in the Python2 site-packages directory instead of the directory for Python3. Or it could be that packages are shared between the 2 versions of Python. Ask Milton
