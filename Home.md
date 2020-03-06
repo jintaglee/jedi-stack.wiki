@@ -109,5 +109,4 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 
 ### Scripts and configurations needing to be rolled back
 
-* In `build_stack.sh` remove `exit 0` when testing is completed
 * In `config/config_nci_gnu8.2.1-openmpi4.0.2.sh` `OVERWRITE` is set to `N` to enable faster build. This should be changed back to `Y`
