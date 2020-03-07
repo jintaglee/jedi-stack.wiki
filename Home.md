@@ -106,6 +106,7 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 * Tell Mark that odc is not a public repository and so jedi-stack won't build
 * a modulefile which had more elaborate syntax - see .lua
 * `/g/data/dp9/jtl548/opt/modules/gcc-system/openmpi-4.0.2/odyssey/jcsda-develop/lib/python3.7/site-packages` vs `/g/data/dp9/jtl548/opt/modules/gcc-system/openmpi-4.0.2/odb-api/0.18.1.r2/lib/python2.7/site-packages`: why is one built using Python3.7 and another Python2.7?
+* libs/build_pio.sh fails as there appears to be problems with using native NetCDF: some environment variables are not available. I may need to build netcdf, hdf5 and pnetcdf 
 
 ### Scripts and configurations needing to be rolled back
 
@@ -114,3 +115,12 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 ### Questions
 
 * During the pyjedi build Python2 packages were installed in the right location: `$HOME/.local/lib/python2.7/site-packages`. However during the Python3 build some packages seem to have ended up in the Python2 site-packages directory instead of the directory for Python3. Or it could be that packages are shared between the 2 versions of Python. Ask Milton
+
+# Building fv3-bundle
+
+## Remaining Issues
+
+### Changes needing to be made
+
+* An inital version of master modulefile that loads all the necessary modulefiles - both native and jedi modulefiles - is on modulefiles_tcl/apps/jedi/gcc-system_openmpi-4.0.2
+  * There are somethings which are not uknown with the native netcdf, hdf5, pnetcdf. See relevant build scripts to see how they were built and whether the build method is same as how the native packages were built
