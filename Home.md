@@ -28,17 +28,12 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 
 ## Step 3: Set Up Compiler, MPI, and Module System
 
-In `setup_modules.sh` for `MPI_BUILD="native-module"`,
+`setup_modules.sh` copies basic modulefiles which only depend on compiler and MPI (?). Following is a command issued for NCI using Gnu compilers with Open MPI,
 
 ```
-case ${MPI_BUILD} in
-    "native-module")
-        echo -e "==========================\n USING NATIVE MPI MODULE"
-        module load jedi-$COMPILER
-        module load $MPI
-        ;;
+cd buildscripts
+setup_modules.sh nci_gnu8.2.1-openmpi3.1.4
 ```
-where COMPILER=gcc the expected modulefile is jedi-gcc. But where is this created? It looks like there is `$OPT/modules/modulefiles/core/jedi-gcc/system.lua`
 
 ## Step 4: Build JEDI Stack
 
