@@ -51,7 +51,7 @@ Modulefiles created during the build are loaded by the individual `libs/build_*`
 Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided not to build ODC, Odyssey and Armadillo,
    * if and when I decide to build ODC (JCSDA ODC reporitory is private which means I don't have access to it using my GitHub account) and Odyssey there is a partially completed modulefile for Odyssey (modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odyssey/jcsda-develop). See email from Mark Miesch
 
-Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided to use the native netcdf build rather than building pnetcdf and netcdf (NCI did not build its native netcdf - e.g. `netcdf/4.7.1p` - with pnetcdf parallel IO support).
+Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch????)) I decided to use the native netcdf build rather than building pnetcdf and netcdf (NCI did not build its native netcdf - e.g. `netcdf/4.7.1p` - with pnetcdf parallel IO support).
 
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
