@@ -117,11 +117,12 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 
 # Building ufo-bundle
 
-In order to point to modulefiles,
+To provide the environment to set up jedi-stack,
 
 ```
 module use /g/data/dp9/jtl548/opt/modules/modulefiles/core
 module use /g/data/dp9/jtl548/opt/modules/modulefiles/apps
+module load jedi/gcc-system_openmpi-3.1.4
 ```
 
 ## Remaining Issues
