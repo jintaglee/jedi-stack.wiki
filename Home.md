@@ -120,9 +120,9 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 To provide the environment to set up jedi-stack,
 
 ```
-module use /g/data/dp9/jtl548/opt/modules/modulefiles/core
-module use /g/data/dp9/jtl548/opt/modules/modulefiles/apps
-module load jedi/gcc-system_openmpi-3.1.4
+module use /g/data/dp9/jtl548/opt/modules/modulefiles/core  # prepend this location to MODULEPATH - most jedi-stack modulefiles are
+module use /g/data/dp9/jtl548/opt/modules/modulefiles/apps  # prepend this location to MODULEPATH - where top-level modulefile for setting jedi-stack is
+module load jedi/gcc-system_openmpi-3.1.4                   # top-level modulefile
 ```
 
 ## Remaining Issues
