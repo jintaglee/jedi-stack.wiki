@@ -103,6 +103,9 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 * `/g/data/dp9/jtl548/opt/modules/gcc-system/openmpi-4.0.2/odyssey/jcsda-develop/lib/python3.7/site-packages` vs `/g/data/dp9/jtl548/opt/modules/gcc-system/openmpi-4.0.2/odb-api/0.18.1.r2/lib/python2.7/site-packages`: why is one built using Python3.7 and another Python2.7?
 * libs/build_pio.sh fails as there appears to be problems with using native NetCDF: some environment variables are not available. I may need to build netcdf, hdf5 and pnetcdf
   * also I need to create `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/pio/2.4.4`
+* tkdiff needs to be built and the module load of its modulefile needs to be added to `/g/data/dp9/jtl548/source/jedi/jedi-stack/modulefiles_tcl/apps/jedi/gcc-system_openmpi-3.1.4`
+* Problem the build of pyjedi: enter an interactive python then import numpy
+* Problem with building pio: see output log
 
 ### Scripts and configurations needing to be rolled back
 
