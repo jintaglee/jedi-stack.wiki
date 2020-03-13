@@ -106,6 +106,7 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 * tkdiff needs to be built and the module load of its modulefile needs to be added to `/g/data/dp9/jtl548/source/jedi/jedi-stack/modulefiles_tcl/apps/jedi/gcc-system_openmpi-3.1.4`
 * Problem the build of pyjedi: enter an interactive python then import numpy
 * Problem with building pio: see output log
+* Compile-time environment can be set up in `libs/build_*.sh` or directly in the shell in which the build takes place. For portability it's better not to modify the scripts.  
 
 ### Scripts and configurations needing to be rolled back
 
