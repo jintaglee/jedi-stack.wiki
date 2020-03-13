@@ -122,6 +122,8 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
     ERROR: matplotlib 2.2.5 requires backports.functools-lru-cache, which is not installed.
     ERROR: matplotlib 2.2.5 requires subprocess32, which is not installed.
     ```
+* Do I need to build my own NCO as netcdf is now built?
+
 # Building ufo-bundle
 
 To provide the environment to set up jedi-stack,
