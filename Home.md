@@ -53,6 +53,8 @@ Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFr
 
 Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch????)) I decided to use the native netcdf build rather than building pnetcdf and netcdf (NCI did not build its native netcdf - e.g. `netcdf/4.7.1p` - with pnetcdf parallel IO support).
 
+When building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was not unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I built my own netcdf.
+
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
 | Software | Version used in jedi-stack | Version available on Gadi | |
