@@ -55,6 +55,10 @@ Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFr
 
 When building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was not unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf.
 
+I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - similar to netddf. However there was problem with shmem and fabric (?). So I decided to use the native hdf5
+
+Parallel IO (pio) library was not built as this is only needed in MPAS model bundle
+
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
 | Software | Version used in jedi-stack | Version available on Gadi | |
