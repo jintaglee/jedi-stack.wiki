@@ -127,6 +127,8 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
     ERROR: matplotlib 2.2.5 requires subprocess32, which is not installed.
     ```
 * Do I need to build my own NCO as netcdf is now built?
+* An inital version of master modulefile that loads all the necessary modulefiles - both native and jedi modulefiles - is on modulefiles_tcl/apps/jedi/gcc-system_openmpi-4.0.2
+  * There are somethings which are not known with the native netcdf, hdf5, pnetcdf. See relevant build scripts to see how they were built and whether the build method is same as how the native packages were built
 
 # Building ufo-bundle
 
@@ -167,9 +169,14 @@ The following tests FAILED:
 Errors while running CTest
 ```
 
-## Remaining Issues
+# Building fv3-bundle
 
-### Changes needing to be made
+Same runtime environment as for ufo-bundle.
 
-* An inital version of master modulefile that loads all the necessary modulefiles - both native and jedi modulefiles - is on modulefiles_tcl/apps/jedi/gcc-system_openmpi-4.0.2
-  * There are somethings which are not known with the native netcdf, hdf5, pnetcdf. See relevant build scripts to see how they were built and whether the build method is same as how the native packages were built
+ecbuild and make succeed. CTest nearly succeeds with 2 failures,
+
+```
+The following tests FAILED:
+        587 - test_qg_4dvar_saddlepoint_compare (Failed)
+        804 - test_fv3jedi_eda_3dvar_gfs (Failed)
+```
