@@ -138,6 +138,35 @@ module use /g/data/dp9/jtl548/opt/modules/modulefiles/apps  # prepend this locat
 module load jedi/gcc-system_openmpi-3.1.4                   # top-level modulefile
 ```
 
+ecbuild and make succeed. CTest nearly succeeds with 1 failure,
+
+```
+99% tests passed, 1 tests failed out of 612
+
+Subproject Time Summary:
+fckit    =   1.99 sec*proc (13 tests)
+gsw      =   0.19 sec*proc (2 tests)
+ioda     =  14.94 sec*proc (14 tests)
+oops     =  80.89 sec*proc (256 tests)
+saber    = 133.55 sec*proc (106 tests)
+ufo      = 260.82 sec*proc (116 tests)
+
+Label Time Summary:
+atlas            =  33.38 sec*proc (105 tests)
+download_data    =  35.17 sec*proc (4 tests)
+executable       =  94.46 sec*proc (182 tests)
+fortran          =   4.79 sec*proc (34 tests)
+mpi              = 148.67 sec*proc (106 tests)
+openmp           = 127.54 sec*proc (106 tests)
+script           = 396.15 sec*proc (426 tests)
+
+Total Test time (real) = 527.83 sec
+
+The following tests FAILED:
+	473 - test_qg_4dvar_saddlepoint_compare (Failed)
+Errors while running CTest
+```
+
 ## Remaining Issues
 
 ### Changes needing to be made
