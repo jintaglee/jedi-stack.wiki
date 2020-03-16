@@ -37,6 +37,8 @@ setup_modules.sh nci_gnu8.2.1-openmpi3.1.4
 
 ## Step 4: Build JEDI Stack
 
+### tcl module management system
+
 Based on the advice of Mark I decided to use `feature/discover` branch. The module management system used on discover is tcl (not Lmod) so this is compatible with our modules.
 
 After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts.
@@ -48,16 +50,26 @@ module use $OPT/modulefiles/core
 
 Modulefiles created during the build are loaded by the individual `libs/build_*` scripts and the modulefiles contain lines adding appropriate paths to MODULEPATH (jedi-*????).
 
+### ODC, Odyssesy and Armadillo
+
 Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided not to build ODC, Odyssey and Armadillo,
    * if and when I decide to build ODC (JCSDA ODC reporitory is private which means I don't have access to it using my GitHub account) and Odyssey there is a partially completed modulefile for Odyssey (modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odyssey/jcsda-develop). See email from Mark Miesch
 
-Issues with the use of netcdf library,
-  * Based on advice from Mark Miesch initially I decided to use the native pnetcdf and netcdf builds rather than building my own pnetcdf and netcdf. However it turned out that NCI did not build its native netcdf (e.g. `netcdf/4.7.1p`) with pnetcdf parallel IO support. Then Mark advised me that netcdf with pnetcdf parallel IO support is not needed unless we would be working with older netcdf formats ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_2)) 
-  * Subsequently when building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf.
+### Issues with the use of netcdf library
+
+* Based on advice from Mark Miesch initially I decided to use the native pnetcdf and netcdf builds rather than building my own pnetcdf and netcdf. However it turned out that NCI did not build its native netcdf (e.g. `netcdf/4.7.1p`) with pnetcdf parallel IO support.
+* Then Mark advised me that netcdf with pnetcdf parallel IO support is not needed unless we would be working with older netcdf formats ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_2)). So at this point I decided to use the native netcdf which lacks the pnetnet-enabled parallel IO support
+* Subsequently when building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf.
+
+### HDF5
 
 I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - similar to netddf. However there was problem with shmem and fabric (?). So I decided to use the native hdf5
 
+### PIO
+
 Parallel IO (pio) library was not built as this is only needed in MPAS model bundle
+
+### Other native libraries
 
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
 
@@ -74,6 +86,8 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 | jasper | 1.900.1 | 2.0.16 | |
 | xerces | 3.1.4 | 3.2.2 | |
 | nco | 4.7.9 | 4.9.2 | |
+
+### Compile-time environment
 
 Before running `build_stack.sh` some modulefiles are loaded to provide tools needed during the build,
 
