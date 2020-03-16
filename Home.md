@@ -43,11 +43,6 @@ Based on the advice of Mark I decided to use `feature/discover` branch. The modu
 
 After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts.
 
-The path to the top-level modulefile needs to be supplied using,
-```
-module use $OPT/modulefiles/core
-```
-
 Modulefiles created during the build are loaded by the individual `libs/build_*` scripts and the modulefiles contain lines adding appropriate paths to MODULEPATH (jedi-*????).
 
 ### ODC, Odyssesy and Armadillo
@@ -89,9 +84,10 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 
 ### Compile-time environment
 
-Before running `build_stack.sh` some modulefiles are loaded to provide tools needed during the build,
+Before running `build_stack.sh` the top-level jedi modulefile location needs to be prepended to MODULEPATH as well as some modulefiles are loaded to provide tools needed during the build,
 
 ```
+module use $OPT/modulefiles/core  # The path to the top-level modulefile
 module load gcc/system         # GNU compiler
 module load openmpi/3.1.4      # or openmpi/4.0.2 - when building nceplibs - e.g. mpif90
 module load cmake/3.16.2       # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a `module load cmake/<version>` so the module load has to be done outside of the script
