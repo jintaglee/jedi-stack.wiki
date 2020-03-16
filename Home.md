@@ -51,9 +51,9 @@ Modulefiles created during the build are loaded by the individual `libs/build_*`
 Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided not to build ODC, Odyssey and Armadillo,
    * if and when I decide to build ODC (JCSDA ODC reporitory is private which means I don't have access to it using my GitHub account) and Odyssey there is a partially completed modulefile for Odyssey (modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odyssey/jcsda-develop). See email from Mark Miesch
 
-Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch????)) I decided to use the native netcdf build rather than building pnetcdf and netcdf (NCI did not build its native netcdf - e.g. `netcdf/4.7.1p` - with pnetcdf parallel IO support).
-
-When building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was not unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf.
+Issues with the use of netcdf library,
+  * Based on advice from Mark Miesch initially I decided to use the native pnetcdf and netcdf builds rather than building my own pnetcdf and netcdf. However it turned out that NCI did not build its native netcdf (e.g. `netcdf/4.7.1p`) with pnetcdf parallel IO support. Then Mark advised me that netcdf with pnetcdf parallel IO support is not needed unless we would be working with older netcdf formats ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_2)) 
+  * Subsequently when building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf.
 
 I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - similar to netddf. However there was problem with shmem and fabric (?). So I decided to use the native hdf5
 
