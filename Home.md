@@ -87,6 +87,7 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 Before running `build_stack.sh` the top-level jedi modulefile location needs to be prepended to MODULEPATH as well as some modulefiles are loaded to provide tools needed during the build,
 
 ```
+module purge
 module use $OPT/modulefiles/core  # The path to the top-level modulefile
 module load gcc/system         # GNU compiler
 module load openmpi/3.1.4      # or openmpi/4.0.2 - when building nceplibs - e.g. mpif90
