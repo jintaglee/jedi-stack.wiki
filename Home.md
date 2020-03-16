@@ -180,6 +180,16 @@ The following tests FAILED:
 Errors while running CTest
 ```
 
+## Remaining problems
+
+*  Following error message is found,
+   ```
+   -- Could NOT find FFTW (missing: FFTW_INCLUDE_DIRS FFTW_LIBRARIES double)
+   -- Could NOT find package FFTW required for feature FFTW -- Provide FFTW location with -DFFTW_PATH=/...
+   -- Feature FFTW was not enabled (also not requested) -- following required packages weren't found: FFTW
+   ```
+   FFTW3 library is available on Gadi, `fftw3-mkl/2019.3.199` but the modulefile does not seem to export all the necessary environment variables: see `modulefile/mpi/compilerName/compilerVersion/mpiName/mpiVersion/fftw/fftw.lua`
+
 # Building fv3-bundle
 
 Same runtime environment as for ufo-bundle.
