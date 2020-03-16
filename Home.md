@@ -123,7 +123,8 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 * Problem the build of pyjedi: enter an interactive python then import numpy
 * Problem with building pio: see output log
 * Compile-time environment can be set up in `libs/build_*.sh` or directly in the shell in which the build takes place. For portability it's better not to modify the scripts.  
-* The build on 14/3 there are a few packages which failed to build - e.g. ESMF. Need investigating.
+* The build on 14/3 there are a few packages which failed to build - e.g. ESMF. Need investigating
+  * In the stdout from build_stack.h there is a message from make: `make: pnetcdf-config: Command not found`. Does this mean ESMF needs pnetcdf?
 
 ### Scripts and configurations needing to be rolled back
 
