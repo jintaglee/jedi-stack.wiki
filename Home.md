@@ -68,6 +68,22 @@ Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFr
 
 Parallel IO (pio) library was not built as this is only needed in MPAS model bundle
 
+### pyjedi
+
+`libs/build_pyjedi.sh` builds and installs,
+  * Various Python2 and Python3 packages under `../.local/lib/python*/site-packages`.
+  * py-ncepbufr - used to read NCEP Bufr files
+
+See [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
+
+### ESMF
+
+This package was not built based on the advice from Mark (see [here](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3).
+
+### Baselibs
+
+This package was not built based on the advice from Mark (see [here](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3).
+
 ### Native libraries
 
 Some of the pre-requisite software packages used by JEDI are a little older than what are available on Gadi. The list of versions required by jedi-stack and those which are available on Gadi follows (only those packages which have different versions),
@@ -109,8 +125,6 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 
 ### Changes needing to be made
 
-* Add `export      STACK_BUILD_ATLAS=N` to NCI config file(s) - refer to `config_container-intel-impi-dev.sh` as an example
-  * Is Atlas needed?
 * In stdout there are some compiler errors during bufrlib build. Are these critical?
 * Need to change `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/fckit/jcsda-develop` basing on `fckit.lua` and `jcsda-1.4.0.jcsda3`
 * Need to change `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odb-api/0.18.1.r2` basing on `odb-api.lua` and `jcsda-develop`
