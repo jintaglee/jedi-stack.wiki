@@ -113,7 +113,6 @@ module load cmake/3.16.2          # this is to enable the use of later version o
 module load git/2.24.1            # this newer modulefile allows the use of git-lfs
 module load python2/2.7.17        # 2 sets of Python packages are installed: Python2 and Python3
 module load python3/3.7.4         # use this version of Python3 unless packages use other Python versions
-#module load python3-as-python    # this is needed as fckit's Python scripts which run during build have "#!/usr/bin/env python"
 ```
 
 Following is a command issued for NCI using Gnu compilers with Open MPI,
