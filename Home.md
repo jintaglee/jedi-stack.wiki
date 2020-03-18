@@ -104,15 +104,16 @@ Some of the pre-requisite software packages used by JEDI are a little older than
 Before running `build_stack.sh` the top-level jedi modulefile location needs to be prepended to MODULEPATH as well as some modulefiles are loaded to provide tools needed during the build,
 
 ```
+unset PYTHONPATH                  # when a Python interpreter starts PYTHONPATH is added to sys.path - allow clean module search path
 module purge
 module use $OPT/modulefiles/core  # The path to the top-level modulefile
-module load gcc/system         # GNU compiler
-module load openmpi/3.1.4      # or openmpi/4.0.2 - when building nceplibs - e.g. mpif90
-module load cmake/3.16.2       # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a `module load cmake/<version>` so the module load has to be done outside of the script
-module load git/2.24.1         # this newer modulefile allows the use of git-lfs
-module load python2/2.7.17     # 2 sets of Python packages are installed: Python2 and Python3
-module load python3/3.7.4      # use this version of Python3 unless packages use other Python versions
-#module load python3-as-python  # this is needed as fckit's Python scripts which run during build have "#!/usr/bin/env python"
+module load gcc/system            # GNU compiler
+module load openmpi/3.1.4         # or openmpi/4.0.2 - when building nceplibs - e.g. mpif90
+module load cmake/3.16.2          # this is to enable the use of later version of CMake which is compatible with bufrlib CMakeLists.txt; **Note.** `libs/build_bufrlib.sh` doesn't have a `module load cmake/<version>` so the module load has to be done outside of the script
+module load git/2.24.1            # this newer modulefile allows the use of git-lfs
+module load python2/2.7.17        # 2 sets of Python packages are installed: Python2 and Python3
+module load python3/3.7.4         # use this version of Python3 unless packages use other Python versions
+#module load python3-as-python    # this is needed as fckit's Python scripts which run during build have "#!/usr/bin/env python"
 ```
 
 Following is a command issued for NCI using Gnu compilers with Open MPI,
@@ -164,6 +165,7 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 To provide the environment to set up jedi-stack,
 
 ```
+unset PYTHONPATH                                            # when a Python interpreter starts PYTHONPATH is added to sys.path - allow clean module search path
 module purge
 module use /g/data/dp9/jtl548/opt/modules/modulefiles/core  # prepend this location to MODULEPATH - most jedi-stack modulefiles are
 module use /g/data/dp9/jtl548/opt/modules/modulefiles/apps  # prepend this location to MODULEPATH - where top-level modulefile for setting jedi-stack is
