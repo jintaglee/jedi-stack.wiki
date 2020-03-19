@@ -134,29 +134,14 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
 
 ### Changes needing to be made
 
-* In stdout there are some compiler errors during bufrlib build. Are these critical?
-* Need to change `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/fckit/jcsda-develop` basing on `fckit.lua` and `jcsda-1.4.0.jcsda3`
-* Need to change `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odb-api/0.18.1.r2` basing on `odb-api.lua` and `jcsda-develop`
 * In various tcl modulefiles there is a line, `set base /g/data/dp9/jtl548/opt/modules/$comp/$mpi/$name/$ver`; use $OPT to make it easier to handle the building script over to Wenming
 * In some limited places of the libs/build_* scripts I had to make small changes. Would it be better to introduce another environment variable to take care of site-specific processing: e.g. `SITE=nci`
-* Tell Mark that odc is not a public repository and so jedi-stack won't build
-* a modulefile which had more elaborate syntax - see .lua
+* odc is not a public repository and so durng jedi-stack build the script cannot reach odb repo
 * `/g/data/dp9/jtl548/opt/modules/gcc-system/openmpi-4.0.2/odyssey/jcsda-develop/lib/python3.7/site-packages` vs `/g/data/dp9/jtl548/opt/modules/gcc-system/openmpi-4.0.2/odb-api/0.18.1.r2/lib/python2.7/site-packages`: why is one built using Python3.7 and another Python2.7?
-* libs/build_pio.sh fails as there appears to be problems with using native NetCDF: some environment variables are not available. I may need to build netcdf, hdf5 and pnetcdf
+* When I get around building pio keep following points in mind,
+  * libs/build_pio.sh fails as there appears to be problems with using native NetCDF: some environment variables are not available. I may need to build netcdf, hdf5 and pnetcdf
   * also I need to create `modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/pio/2.4.4`
-* tkdiff needs to be built and the module load of its modulefile needs to be added to `/g/data/dp9/jtl548/source/jedi/jedi-stack/modulefiles_tcl/apps/jedi/gcc-system_openmpi-3.1.4`
-* Problem the build of pyjedi: enter an interactive python then import numpy
-* Problem with building pio: see output log
 * Compile-time environment can be set up in `libs/build_*.sh` or directly in the shell in which the build takes place. For portability it's better not to modify the scripts.  
-* The build on 14/3 there are a few packages which failed to build - e.g. ESMF. Need investigating
-  * In the stdout from build_stack.h there is a message from make: `make: pnetcdf-config: Command not found`. Does this mean ESMF needs pnetcdf?
-
-### Scripts and configurations needing to be rolled back
-
-* In `config/config_nci_gnu8.2.1-openmpi4.0.2.sh` `OVERWRITE` is set to `N` to enable faster build. This should be changed back to `Y`
-
-### Questions
-
 * During the pyjedi build Python2 packages were installed in the right location: `$HOME/.local/lib/python2.7/site-packages`. However during the Python3 build some packages seem to have ended up in the Python2 site-packages directory instead of the directory for Python3. Or it could be that packages are shared between the 2 versions of Python. Ask Milton.
   * there were error messages like,
     ```
@@ -164,8 +149,10 @@ build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
     ERROR: matplotlib 2.2.5 requires subprocess32, which is not installed.
     ```
 * Do I need to build my own NCO as netcdf is now built?
-* An inital version of master modulefile that loads all the necessary modulefiles - both native and jedi modulefiles - is on modulefiles_tcl/apps/jedi/gcc-system_openmpi-4.0.2
-  * There are somethings which are not known with the native netcdf, hdf5, pnetcdf. See relevant build scripts to see how they were built and whether the build method is same as how the native packages were built
+
+### Scripts and configurations needing to be rolled back
+
+* In `config/config_nci_gnu8.2.1-openmpi4.0.2.sh` `OVERWRITE` is set to `N` to enable faster build. This should be changed back to `Y`
 
 # Building ufo-bundle
 
