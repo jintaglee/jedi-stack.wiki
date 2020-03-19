@@ -53,7 +53,15 @@ I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - si
 
 * Based on advice from Mark Miesch initially I decided to use the native pnetcdf and netcdf builds rather than building my own pnetcdf and netcdf. However it turned out that NCI did not build its native netcdf (e.g. `netcdf/4.7.1p`) with pnetcdf parallel IO support.
 * Then Mark advised me that netcdf with pnetcdf parallel IO support is not needed unless we would be working with older netcdf formats ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_2)). So at this point I decided to use the native netcdf which lacks the pnetnet-enabled parallel IO support
-* Subsequently when building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf.
+* Subsequently when building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf so that the library is built with the usual names
+* When running `make check` to test for the correctness of netcdf build you might see warning messsages like,
+  ```
+  [gadi-login-01.gadi.nci.org.au:07121] shmem: posix: file name search - max attempts exceeded.cannot continue with posix.
+  --------------------------------------------------------------------------
+  WARNING: There was an error initializing an OpenFabrics device.
+  ```
+
+  This is because `make check` uses MPI launcher - mpirun or mpiexec - to run MPI test jobs on a Gadi login node. You might like to run `make check` manually on a compute node after making sure the compile-time environment is correct set (see `libs/build_netcdf.sh` for compile-time environment)
 
 ### Atlas
 
