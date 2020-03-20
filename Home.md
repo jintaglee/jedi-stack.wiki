@@ -20,11 +20,7 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 
 ## Step 2: Configure Build
 
-1. Initially using GNU compiler and Intel MPI: for this I created a new configuration file, `buildscripts/config/config_nci_gnu8.2.1-openmpi4.0.2.sh`. But because of the GCC modulefile name on Gadi (gcc/system) `setup_modules.sh` is failing
-
-2. Decided to use Intel compiler but again because of the way NCI names Intel compiler modulefile - intel-compiler/xxxx.y.zzz - `setup_modules.sh` fails
-
-**ToDo.** While I'm at JEDI Academy tidy up the config files and scripts to allow the build on Gadi
+1. Initially using GNU compiler and Intel MPI: for this I created a new configuration file, `buildscripts/config/config_nci_gnu8.2.1-openmpi3.1.4.sh`.
 
 ## Step 3: Set Up Compiler, MPI, and Module System
 
@@ -33,6 +29,12 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 ```
 cd buildscripts
 setup_modules.sh nci_gnu8.2.1-openmpi3.1.4
+```
+
+Make sure to enter 'Y' when the script asks,
+```
+WARNING: COMPILER VERSION $COMPILER APPEARS TO BE INCORRECT!
+CONTINUE ANYWAY? ANSWER Y OR N
 ```
 
 ## Step 4: Build JEDI Stack
