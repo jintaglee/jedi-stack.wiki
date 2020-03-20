@@ -67,7 +67,7 @@ I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - si
 
 ### Atlas
 
-This package was not built based on the advice from Mark (see [here](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3).
+This package was not built based on the advice from Mark - see [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
 
 ### ODC, Odyssesy and Armadillo
 
@@ -88,11 +88,11 @@ See [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
 
 ### ESMF
 
-This package was not built based on the advice from Mark (see [here](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3).
+This package was not built based on the advice from Mark - see [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
 
 ### Baselibs
 
-This package was not built based on the advice from Mark (see [here](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3).
+This package was not built based on the advice from Mark - see [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
 
 ### Native libraries
 
@@ -129,7 +129,7 @@ Following is a command issued for NCI using Gnu compilers with Open MPI,
 
 ```
 cd buildscripts
-build_stack.sh nci_gnu8.2.1-openmpi4.0.2 > out.txt 2>err.txt &
+build_stack.sh nci_gnu8.2.1-openmpi3.1.4.sh > out.txt 2>err.txt &
 ```
 
 ## Remaining Issues
