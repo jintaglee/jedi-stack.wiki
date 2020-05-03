@@ -131,6 +131,13 @@ Following is a command issued for NCI using Gnu compilers with Open MPI,
 cd buildscripts
 build_stack.sh nci_gnu8.2.1-openmpi3.1.4.sh > out.txt 2>err.txt &
 ```
+### Installation directory
+
+After a successful build/installation you should see the following directories under $OPT (=/g/data/dp9/jtl548/opt/modules in my case),
+
+```
+core/  gcc-system/  modulefiles/ pyjedi/
+```
 
 ## Remaining Issues
 
