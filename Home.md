@@ -81,10 +81,10 @@ Parallel IO (pio) library was not built as this is only needed in MPAS model bun
 ### pyjedi
 
 `libs/build_pyjedi.sh` builds and installs,
-  * Various Python2 and Python3 packages under `../.local/lib/python*/site-packages`.
+  * Python3 packages under $OPT/pyjedi
   * py-ncepbufr - used to read NCEP Bufr files
 
-See [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
+See [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark and more recent [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_4) informing that Python2 was dropped from JEDI.
 
 ### ESMF
 
