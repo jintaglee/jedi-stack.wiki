@@ -139,6 +139,9 @@ After a successful build/installation you should see the following directories u
 ```
 core/  gcc-system/  modulefiles/ pyjedi/
 ```
+### Possible problems during build
+
+* On a rare occasion during jedi-stack build (or even the building of subsystem) job may fail without any reason. Re-running seems to solve the problem.
 
 ## Remaining Issues
 
