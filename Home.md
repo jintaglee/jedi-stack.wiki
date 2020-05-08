@@ -56,14 +56,22 @@ I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - si
 * Based on advice from Mark Miesch initially I decided to use the native pnetcdf and netcdf builds rather than building my own pnetcdf and netcdf. However it turned out that NCI did not build its native netcdf (e.g. `netcdf/4.7.1p`) with pnetcdf parallel IO support.
 * Then Mark advised me that netcdf with pnetcdf parallel IO support is not needed unless we would be working with older netcdf formats ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_2)). So at this point I decided to use the native netcdf which lacks the pnetnet-enabled parallel IO support
 * Subsequently when building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf so that the library is built with the usual names
-* When running `make check` to test for the correctness of netcdf build you might see warning messsages like,
+* When running `make check` to test for the correctness of netcdf build you might see warning and error messages like,
   ```
   [gadi-login-01.gadi.nci.org.au:07121] shmem: posix: file name search - max attempts exceeded.cannot continue with posix.
   --------------------------------------------------------------------------
   WARNING: There was an error initializing an OpenFabrics device.
-  ```
 
-  This is because `make check` uses MPI launcher - mpirun or mpiexec - to run MPI test jobs on a Gadi login node. You might like to run `make check` manually on a compute node after making sure the compile-time environment is correct set (see `libs/build_netcdf.sh` for compile-time environment)
+  Local host:   gadi-login-03
+  Local device: mlx5_0
+  --------------------------------------------------------------------------
+  2       2.14373 5.00875e+08
+  [gadi-login-03.gadi.nci.org.au:14295] 1 more process has sent help message help-mpi-btl-openib.txt / error in device init
+  [gadi-login-03.gadi.nci.org.au:14295] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+  ```
+  The first message is caused by a limit on shared memory namespace when running a non-batch job. The second message is caused by the version of the OpenMPI not supporting Gadi's interconnect. This error occurs because `make check` uses MPI launcher - mpirun or mpiexec - to run MPI test jobs on a Gadi login node. To run the MPI tests of netcdf C library build you will need to modify the test script. See [here](/jintaglee/jedi-stack/wiki/NetCDF_ParallelTest) for details.
+
+  In summary, for netcdf use `MAKE_CHECK_NETCDF=N` in NCI configuration (this is default for the NCI configuration, `config_nci_gnu8.2.1-openmpi3.1.4.sh`). After the jedi-stack build completes follow the instruction in the [wiki](/jintaglee/jedi-stack/wiki/NetCDF_ParallelTest) mentioned above to run netcdf C parallel tests.
 
 ### Atlas
 
