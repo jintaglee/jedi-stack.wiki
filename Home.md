@@ -6,17 +6,16 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 
 1. Most of the software packages mentioned in README.md are already available on Gadi,
    * Some are available from /bin (e.g. wget, curl); others are available through modulefiles
-   * I updated my `.bash_profile` to load those which are available natively
    * Note `setup_environment.sh` is only for a Linux machine with a bare minimum software stack and where you have the root privilege; so for Gadi this script was not used
    * I used Python3 as recommended by Mark Miesch
    * the modulefile for MKL sets up environments for ScaLAPACK, LAPACK and BLAS
    * git-flow is not needed to build jedi-stack
-   * Doxygen is available from /bin; I asked Wenming to install Graphviz under ~access
-   * only gdb (GNU debugger) is available on Gadi; others - kdbg and valgrind - are not; Yash advises we don't need them but there might be problems later (?)
+   * Doxygen is available from /bin; I asked Wenming to install Graphviz under ~access (**ToDo.** Wenming)
+   * only gdb (GNU debugger) is available on Gadi; others (kdbg and valgrind) are not; Yaswant Pradhan (UKMO) advises we don't need them but there might be problems later (?)
    * I'm using parallel versions of HDF5 and NETCDF: `hdf5/1.10.5p` and `netcdf/4.7.1p`
 
 2. Since I do not have root privilege I am installing modulefiles on `/g/data/dp9/jtl548/opt/modules`
-   * I put `export OPT=/g/data/dp9/jtl548/opt/modules` in my .bash_profile
+   * I put `export OPT=/g/data/dp9/jtl548/opt/modules` in my .bash_profile. (**ToDo.** This needs changing when deploying jedi-stack for a general use)
 
 ## Step 2: Configure Build
 
@@ -24,7 +23,7 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 
 ## Step 3: Set Up Compiler, MPI, and Module System
 
-`setup_modules.sh` copies basic modulefiles which only depend on compiler and MPI (?). Following is a command issued for NCI using Gnu compilers with Open MPI,
+`setup_modules.sh` copies all modulefiles to $OPT/modulefiles. Some of these modulefiles are needed during the jedi-stack build and others are needed to set up JEDI run-time environment. Modulefiles are separated into subdirectories underneath $OPT/modulefiles according to their dependence of compiler and MPI. Following is a command issued for NCI using Gnu compilers with Open MPI,
 
 ```
 cd buildscripts
