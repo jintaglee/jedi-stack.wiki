@@ -23,7 +23,7 @@ To build and install JEDI software stack on Gadi I followed the README.md that i
 
 ## Step 3: Set Up Compiler, MPI, and Module System
 
-`setup_modules.sh` copies all modulefiles to $OPT/modulefiles. Some of these modulefiles are needed during the jedi-stack build and others are needed to set up JEDI run-time environment. Modulefiles are separated into subdirectories underneath $OPT/modulefiles according to their dependence of compiler and MPI. Following is a command issued for NCI using Gnu compilers with Open MPI,
+`setup_modules.sh` copies all modulefiles to $OPT/modulefiles. Some of these modulefiles are needed during the jedi-stack build and others are needed to set up JEDI run-time environment. Modulefiles are separated into subdirectories underneath $OPT/modulefiles according to their dependence on compiler and MPI. Following is a command issued for NCI using Gnu compilers with Open MPI,
 
 ```
 cd buildscripts
