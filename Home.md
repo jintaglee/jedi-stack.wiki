@@ -162,6 +162,7 @@ core/  gcc-system/  modulefiles/ pyjedi/
 ```
 ### Possible problems during build
 
+* For a complete new build you may want to delete all files underneath <TOP_DIR_JEDI_STACK>/pkg
 * On a rare occasion during jedi-stack build (or even the building of subsystem) job may fail without any reason. Re-running seems to solve the problem.
 
 ## Remaining Issues
