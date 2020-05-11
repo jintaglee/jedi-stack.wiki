@@ -46,14 +46,10 @@ After running `setup_modules.sh` I have edited relevant `libs/build_*` scripts.
 
 Modulefiles created during the build are loaded by the individual `libs/build_*` scripts and the modulefiles contain lines adding appropriate paths to MODULEPATH (jedi-*????).
 
-### HDF5
-
-I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - similar to netddf. However there was problem with shmem and fabric (?). So I decided to use the native hdf5
-
 ### NetCDF
 
 * Based on advice from Mark Miesch initially I decided to use the native pnetcdf and netcdf builds rather than building my own pnetcdf and netcdf. However it turned out that NCI did not build its native netcdf (e.g. `netcdf/4.7.1p`) with pnetcdf parallel IO support.
-* Then Mark advised me that netcdf with pnetcdf parallel IO support is not needed unless we would be working with older netcdf formats ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_2)). So at this point I decided to use the native netcdf which lacks the pnetnet-enabled parallel IO support
+* Then Mark advised me that netcdf with pnetcdf parallel IO support is not needed unless we would be working with older netcdf formats (email from Mark, 12/3/20). So at this point I decided to use the native netcdf which lacks the pnetnet-enabled parallel IO support
 * Subsequently when building ufo-bundle ecbuild failed as it could not find the native netcdf library: the way NCI named the netcdf libraries was unusual and ecbuild's `FindNetCDF4.cmake` failed to find the libraries. To get around this problem I switched on the building of netcdf so that the library is built with the usual names
 * When running `make check` to test for the correctness of netcdf build you might see warning and error messages like,
   ```
@@ -68,9 +64,28 @@ I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - si
   [gadi-login-03.gadi.nci.org.au:14295] 1 more process has sent help message help-mpi-btl-openib.txt / error in device init
   [gadi-login-03.gadi.nci.org.au:14295] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
   ```
-  The first message is caused by a limit on shared memory namespace when running a non-batch job. The second message is caused by the version of the OpenMPI not supporting Gadi's interconnect. This error occurs because `make check` uses MPI launcher - mpirun or mpiexec - to run MPI test jobs on a Gadi login node. To run the MPI tests of netcdf C library build you will need to modify the test script. See [here](/jintaglee/jedi-stack/wiki/NetCDF_ParallelTest) for details.
+  The first message is caused by a limit on shared memory namespace when running a non-batch job. The second message is caused by the version of the OpenMPI not supporting Gadi's interconnect. This error occurs because `make check` uses MPI launcher - mpirun or mpiexec - to run MPI test jobs on a Gadi login node. To run the MPI tests of netcdf C library build you will need to modify the test script. Here's an instruction on how to modify the test script,
+
+  In `<TOP_DIR_JEDI_STACK>/pkg/netcdf-c-4.7.0/build/nc_test4/run_par_test.sh` change the following line,
+  ```
+  mpiexec -n 16 ./tst_parallel3
+  ```
+  to,
+  ```
+  qsub -q express -l walltime=00:05:00,mem=192G,ncpus=48 -l wd -l storage=scratch/access+scratch/dp9+gdata/access+gdata/dp9+gdata/hh5 -V -- mpiexec -n 16 ./tst_parallel3
+  ```
+
+  The script, `run_par_test.sh` will run as a batch job and also it will use OpenMPI that uses Gadi interconnect.
+
+  Then run `make ckeck`
+
+  See https://track.nci.org.au/servicedesk/customer/portal/5/HELP-169370 for further details. 
 
   In summary, for netcdf use `MAKE_CHECK_NETCDF=N` in NCI configuration (this is default for the NCI configuration, `config_nci_gnu8.2.1-openmpi3.1.4.sh`). After the jedi-stack build completes follow the instruction in the [wiki](/jintaglee/jedi-stack/wiki/NetCDF_ParallelTest) mentioned above to run netcdf C parallel tests.
+
+### HDF5
+
+I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - similar to netcdf. However there was problem with shmem and fabric (?). So I decided to use the native hdf5
 
 ### Atlas
 
