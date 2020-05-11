@@ -81,7 +81,7 @@ Modulefiles created during the build are loaded by the individual `libs/build_*`
 
   See https://track.nci.org.au/servicedesk/customer/portal/5/HELP-169370 for further details. 
 
-  In summary, for netcdf use `MAKE_CHECK_NETCDF=N` in NCI configuration (this is default for the NCI configuration, `config_nci_gnu8.2.1-openmpi3.1.4.sh`). After the jedi-stack build completes follow the instruction in the [wiki](/jintaglee/jedi-stack/wiki/NetCDF_ParallelTest) mentioned above to run netcdf C parallel tests.
+  In summary, for netcdf use `MAKE_CHECK_NETCDF=N` in NCI configuration (this is default for the NCI configuration, `config_nci_gnu8.2.1-openmpi3.1.4.sh`). After the jedi-stack build completes follow the instruction above to run netcdf C parallel tests.
 
 ### HDF5
 
@@ -89,12 +89,12 @@ I tried to build hdf5 as the NCI-installed hdf5 libraries had unusual names - si
 
 ### Atlas
 
-This package was not built based on the advice from Mark - see [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
+This package was not built based on the advice from Mark (email from Mark on 17/3/20)
 
 ### ODC, Odyssesy and Armadillo
 
-Based on advice from Mark Miesch ([his email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch)) I decided not to build ODC, Odyssey and Armadillo,
-   * if and when I decide to build ODC (JCSDA ODC reporitory is private which means I don't have access to it using my GitHub account) and Odyssey there is a partially completed modulefile for Odyssey (modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odyssey/jcsda-develop). See email from Mark Miesch
+Based on advice from Mark Miesch (email from Mark on 6/3/20) I decided not to build ODC, Odyssey and Armadillo,
+   * if and when I decide to build ODC (JCSDA ODC reporitory is private which means I don't have access to it using my GitHub account) and Odyssey there is a partially completed modulefile for Odyssey (modulefiles_tcl/mpi/gcc/system/openmpi/4.0.2/odyssey/jcsda-develop).
 
 ### PIO
 
@@ -106,15 +106,15 @@ Parallel IO (pio) library was not built as this is only needed in MPAS model bun
   * Python3 packages under $OPT/pyjedi
   * py-ncepbufr - used to read NCEP Bufr files
 
-See [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark and more recent [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_4) informing that Python2 was dropped from JEDI.
+See email from Mark on 17/3/20 and more recent on 30/4/20 informing that Python2 was dropped from JEDI.
 
 ### ESMF
 
-This package was not built based on the advice from Mark - see [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
+This package was not built based on the advice from Mark (see email from Mark on 17/3/20).
 
 ### Baselibs
 
-This package was not built based on the advice from Mark - see [email](/jintaglee/jedi-stack/wiki/EmailFromMarkMiesch_3) from Mark.
+This package was not built based on the advice from Mark (see email from Mark on 17/3/20).
 
 ### Native libraries
 
